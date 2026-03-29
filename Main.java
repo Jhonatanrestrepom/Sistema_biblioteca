@@ -1,41 +1,45 @@
+import java.util.Arrays;
+
 public class Main {
-
     public static void main(String[] args) {
-
-        System.out.println("SISTEMA DE BIBLIOTECA");
+        System.out.println("SISTEMA DE BIBLIOTECA - JHONATAN\n");
 
         Biblioteca biblioteca = new Biblioteca();
 
-        // Crear libros
-        Libro libro1 = new Libro("Ensayo sobre la ceguera", "José Saramago", "Novela");
-        Libro libro2 = new Libro("Las venas abiertas de américa latina", "Eduardo Galeado", "Ensayo");
+        // Crear materiales usando Polimorfismo de superclase y subclases
+        Material libro1 = new Libro("Ensayo sobre la ceguera", "José Saramago", "Novela");
+        Material libro2 = new Libro("Las venas abiertas de América Latina", "Eduardo Galeano", "Ensayo");
+        Material revista1 = new Revista("National Geographic", "Varios", 205);
 
-        // Crear usuario
-        Usuario usuario1 = new Usuario("Jhonatan", "Restrepo", "12345678");
+        // Crear usuarios
+        Usuario usuarioGeneral = new Usuario("Jhonatan", "Restrepo", "12345678");
+        Usuario estudiante = new Estudiante("Nathaly", "Santamaria", "87654321", "Ingeniería de Sistemas");
 
-        // Registrar datos
-        biblioteca.agregarLibro(libro1);
-        biblioteca.agregarLibro(libro2);
+        // Usar métodos polimórficos para agregar materiales a la biblioteca
+        biblioteca.agregarMaterial(libro1);
+        biblioteca.agregarMaterial(Arrays.asList(libro2, revista1));
 
-        biblioteca.registrarUsuario(usuario1);
+        biblioteca.registrarUsuario(usuarioGeneral);
+        biblioteca.registrarUsuario(estudiante);
 
-        System.out.println("Libros registrados en la biblioteca");
-        System.out.println("- " + libro1.getTitulo());
-        System.out.println("- " + libro2.getTitulo());
+        // Mostrar inventario de la biblioteca
+        biblioteca.mostrarInventario();
 
-        System.out.println("\nUsuario registrado:");
-        System.out.println("Nombre: " + usuario1.getNombre() + " " + usuario1.getApellido());
-        // Prestar libro
-        System.out.println("\nPrestando libro...");
-        biblioteca.prestarLibro(usuario1, libro1);
+        System.out.println("\n--- PERFILES DE USUARIO ---");
+        System.out.println(usuarioGeneral.getNombre() + ": " + usuarioGeneral.getTipoUsuario());
+        System.out.println(estudiante.getNombre() + ": " + estudiante.getTipoUsuario());
+
+        // Probar sistema de préstamos
+        System.out.println("\n--- GESTIÓN DE PRÉSTAMOS ---");
+        biblioteca.prestarMaterial(estudiante, libro1);
+        biblioteca.prestarMaterial(usuarioGeneral, revista1);
 
         // Intentar prestar el mismo libro otra vez
-        System.out.println("\nIntentando prestar el mismo libro nuevamente...");
-        biblioteca.prestarLibro(usuario1, libro1);
+        biblioteca.prestarMaterial(usuarioGeneral, libro1);
 
-        // Devolver libro
-        System.out.println("\nDevolviendo libro...");
-        biblioteca.devolverLibro(usuario1, libro1);
+        // Devoluciones
+        System.out.println("\n--- DEVOLUCIONES ---");
+        biblioteca.devolverMaterial(estudiante, libro1);
 
         System.out.println("\nFIN DEL PROGRAMA");
     }

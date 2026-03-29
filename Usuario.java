@@ -2,25 +2,25 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class Usuario {
-
-    private String nombre;
-    private String apellido;
-    private String identificacion;
-    private List<Libro> librosPrestados;
+    protected String nombre;
+    protected String apellido;
+    protected String identificacion;
+    // Aplicar poliformismo para que un usuario pueda tener varios materiales
+    protected List<Material> materialesPrestados;
 
     public Usuario(String nombre, String apellido, String identificacion) {
         this.nombre = nombre;
         this.apellido = apellido;
         this.identificacion = identificacion;
-        librosPrestados = new ArrayList<>();
+        materialesPrestados = new ArrayList<>();
     }
 
-    public void prestarLibro(Libro libro) {
-        librosPrestados.add(libro);
+    public void prestarMaterial(Material material) {
+        materialesPrestados.add(material);
     }
 
-    public void devolverLibro(Libro libro) {
-        librosPrestados.remove(libro);
+    public void devolverMaterial(Material material) {
+        materialesPrestados.remove(material);
     }
 
     public String getNombre() {
@@ -29,5 +29,10 @@ public class Usuario {
 
     public String getApellido() {
         return apellido;
+    }
+
+    // Override del método getTipoUsuario para especificar que es un usuario general
+    public String getTipoUsuario() {
+        return "Usuario Estándar";
     }
 }

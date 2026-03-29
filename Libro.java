@@ -1,26 +1,14 @@
-public class Libro {
-
-    private String titulo;
-    private String autor;
+public class Libro extends Material {
     private String genero;
-    private boolean estadoDisponibilidad;
 
     public Libro(String titulo, String autor, String genero) {
-        this.titulo = titulo;
-        this.autor = autor;
+        super(titulo, autor);
         this.genero = genero;
-        this.estadoDisponibilidad = true;
     }
 
-    public void actualizarEstado(boolean estado) {
-        estadoDisponibilidad = estado;
-    }
-
-    public String getTitulo() {
-        return titulo;
-    }
-
-    public boolean isDisponible() {
-        return estadoDisponibilidad;
+    // Override
+    @Override
+    public void mostrarDetalles() {
+        System.out.println("[LIBRO] " + titulo + " | Autor: " + autor + " | Género: " + genero);
     }
 }
